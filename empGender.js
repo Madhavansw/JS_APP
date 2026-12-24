@@ -6,18 +6,46 @@ const emp = [
     { id: 5, firstName: 'Sam', salary: 60000, department: 'IT' }
 ];
 
-const res = emp.reduce((prv, cur) => {
-    const gender = cur?.gender?.toLowerCase();
+// const res = emp.reduce((prv, cur) => {
+//     const gender = cur?.gender?.toLowerCase();
 
-    if (gender) {
-        if (!prv[gender]) {
+//     if (gender) {
+//         if (!prv[gender]) {
+//             prv[gender] = [];
+//         }
+//         prv[gender].push(cur.firstName);   // no else
+//     }
+
+//     return prv;   // return the accumulator, not gender
+// }, {});
+
+// console.log('result:', res);
+// // result: { male: ['John', 'Ram'], female: ['Neha', 'Tara'] }
+
+
+// var _gGender = emp.reduce((prv, cur,index,arr) => {
+//     var gender = cur?.gender?.toUpperCase();
+//     if(gender){
+//         if(!prv[gender])
+//             prv[gender] = []
+//             prv[gender].push(cur.firstName);
+
+//     }
+//  return prv;
+
+// },{});
+// console.log(_gGender);
+
+
+var _gender = emp.reduce((prv,cur,index, arr) => {
+
+    var gender = cur?.gender?.toLowerCase();
+    if(gender){
+        if(!prv[gender])
             prv[gender] = [];
-        }
-        prv[gender].push(cur.firstName);   // no else
+        prv[gender].push(cur.firstName);
     }
+    return prv;
 
-    return prv;   // return the accumulator, not gender
-}, {});
-
-console.log('result:', res);
-// result: { male: ['John', 'Ram'], female: ['Neha', 'Tara'] }
+},{});
+console.log(_gender);
